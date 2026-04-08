@@ -1,0 +1,22 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: crypto-producer
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      retries: 3
+      acks: all
+
+binance:
+  symbols: btcusdt,ethusdt,solusdt
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus,metrics
